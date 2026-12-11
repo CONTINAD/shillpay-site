@@ -564,7 +564,7 @@ h1, h2, h3 { text-wrap: balance; }
 .lrow .v small { display: block; margin-top: 6px; font-size: 13px; font-weight: 650; color: var(--ink-3); }
 .lrow.on h3 { color: var(--red); }
 .lrow.on h3 em { color: var(--ink); }
-.peek { position: fixed; left: 0; top: 0; z-index: 40; width: clamp(200px, 19vw, 320px); margin: -9vw 0 0 -9vw; pointer-events: none; opacity: 0; transform: scale(.85); filter: drop-shadow(0 30px 30px var(--c10)); }
+.peek { position: fixed; left: 0; top: 0; z-index: 40; width: clamp(200px, 19vw, 320px); margin: -9vw 0 0 -9vw; pointer-events: none; filter: drop-shadow(0 30px 30px var(--c10)); }
 .bots-wrap { position: relative; }
 .bots-head { position: relative; min-height: clamp(360px, 34vw, 560px); }
 .bots-head .lede { max-width: 34ch; }
@@ -640,4 +640,4 @@ h1, h2, h3 { text-wrap: balance; }
 }
 .board-sec .head > * { min-width: 0; }
 .peek { display: none; }
-.js .peek { display: block; }
+.js .peek { display: block; opacity: 0; transform: scale(.85); }

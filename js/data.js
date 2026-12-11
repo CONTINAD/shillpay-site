@@ -57,7 +57,7 @@
     rows.forEach((p) => { p.score = score(p); });
     rows.sort((a, b) => b.score - a.score);
     const total = rows.reduce((s, p) => s + p.score, 0);
-    rows.forEach((p, i) => { p.rank = i + 1; p.share = p.score / total; p.pay = c.pot * p.share; });
+    rows.forEach((p, i) => { p.rank = i + 1; p.share = p.score / total; p.pay = c.pot * p.share; p.pfp = (hash("pfp:" + t) + i * 7) % 17; });
     c.rows = rows; c.bots = bots; c.total = total;
     c.botViews = bots.reduce((s, b) => s + b.views, 0);
     return c;
@@ -106,7 +106,7 @@
     const pics = ART[c.t] ? [...ART[c.t].map((a) => `assets/img/post/${a}.webp`), `assets/img/logo/${c.t.toLowerCase()}.webp`] : [];
     const slot = (base + p.rank) % (pics.length + 1);
     const img = pics.length && slot < pics.length ? pics[slot] : null;
-    return { h: p.h, name: displayName(p.h), age: (2 + Math.floor(r() * 19)) + 'h', tx, img, views, likes, reposts, replies, saves, coin: c.t };
+    return { h: p.h, name: displayName(p.h), age: (2 + Math.floor(r() * 19)) + 'h', tx, img, views, likes, reposts, replies, saves, coin: c.t, pfp: p.pfp };
   }
 
   // score = sqrt(real engagements) x log10(real views) x trust x min(1.25, 1 + holdDays/160)

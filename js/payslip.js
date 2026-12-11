@@ -23,7 +23,7 @@
     card.innerHTML = `<div class="sx-in">
       <div class="sx-top"><span>SHILLPAY pay stub · $${esc(c.t)} · epoch ${c.epoch}</span><button class="sx-x" type="button" aria-label="Close">${ic('x')}</button></div>
       <div class="sx-body"><div class="sx-post"><small class="sx-k">Top post this epoch</small>${xpost(SP.topPost(c, p))}</div><div class="sx-calc">
-      <div class="sx-who">${av(p.h)}<div><b>@${esc(p.h)}</b><small>Rank ${p.rank} of ${c.rows.length} · held $${esc(c.t)} for ${p.hold} days</small></div></div>
+      <div class="sx-who">${av(p.h, false, p.pfp)}<div><b>@${esc(p.h)}</b><small>Rank ${p.rank} of ${c.rows.length} · held $${esc(c.t)} for ${p.hold} days</small></div></div>
       <table class="sx-t"><tbody>
         <tr><td>Posts this epoch</td><td>${p.posts}</td><td></td></tr>
         <tr><td>Real views</td><td>${short(p.views)}</td><td class="f">log₁₀ = ${lg.toFixed(2)}</td></tr>

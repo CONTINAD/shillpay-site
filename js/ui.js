@@ -73,7 +73,7 @@
       <table class="tbl">
         <thead><tr><th>#</th><th>Poster</th><th class="num hide-m">Posts</th><th class="num hide-m">Real views</th><th class="hide-m">Score</th><th>Today</th></tr></thead>
         <tbody>
-          ${list.map((p) => `<tr data-h="${esc(p.h)}" tabindex="0" title="Open @${esc(p.h)}’s pay stub"${me && p.h === me ? ' class="me"' : ''}><td class="rk">${p.rank}</td><td><span class="hnd">${av(p.h)}@${esc(p.h)}</span></td><td class="num hide-m">${p.posts}</td><td class="num hide-m">${short(p.views)}</td><td class="hide-m"><span class="bar"><i style="width:${(p.score / max * 100).toFixed(1)}%"></i></span>${p.score.toFixed(1)}</td><td><span class="pay">${usd(p.pay, 2)}</span></td></tr>`).join('')}
+          ${list.map((p) => `<tr data-h="${esc(p.h)}" tabindex="0" title="Open @${esc(p.h)}’s pay stub"${me && p.h === me ? ' class="me"' : ''}><td class="rk">${p.rank}</td><td><span class="hnd">${av(p.h, false, p.pfp)}@${esc(p.h)}</span></td><td class="num hide-m">${p.posts}</td><td class="num hide-m">${short(p.views)}</td><td class="hide-m"><span class="bar"><i style="width:${(p.score / max * 100).toFixed(1)}%"></i></span>${p.score.toFixed(1)}</td><td><span class="pay">${usd(p.pay, 2)}</span></td></tr>`).join('')}
           ${c.bots.slice(0, bots).map((b) => `<tr class="bot"><td class="rk">–</td><td><span class="hnd">${av(b.h, true)}<span><span class="hn">@${esc(b.h)}</span><small class="why-m">${esc(b.why)}</small></span></span></td><td class="why hide-m" colspan="${full ? 3 : 3}">${ic('ban')} ${esc(b.why)}</td><td><span class="pay">$0.00</span></td></tr>`).join('')}
         </tbody>
       </table>

@@ -190,3 +190,5 @@
 (() => { const t = SP.coin('TOAST'); const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
   set('sv-posts', t.rows.reduce((s, p) => s + p.posts, 0).toLocaleString('en-US'));
   set('sv-top', t.rows[0].score.toFixed(1)); set('sv-r3', SP.usd(t.rows[2].pay, 2)); })();
+// short placeholder where the paste box is narrow
+if (innerWidth < 500) document.querySelectorAll('.hero .paste input').forEach((i) => { i.placeholder = '$TOAST or a CA'; });

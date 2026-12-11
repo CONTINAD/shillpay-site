@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <script>(function(d){d.classList.add("js");try{if(sessionStorage.getItem("spSeen")||matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("no-loader")}catch(e){}})(document.documentElement)</script>
 <link rel="stylesheet" href="vendor/lenis.css">
-<link rel="stylesheet" href="css/site.css?v=8">
+<link rel="stylesheet" href="css/site.css?v=9">
 </head>
 <body>
 <div class="loader" aria-hidden="true">
@@ -93,6 +93,7 @@
       </div>
     </div>
     <div class="ledger" id="ledger"></div>
+    <div class="paidposts"><p class="pp-k">Posts that got paid tonight</p><div class="pp-row" id="pp"></div></div>
   </div>
 </section>
 
@@ -131,6 +132,10 @@
       <li><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg><div><b>Must hold</b><span>Your linked wallet must hold the coin when the epoch closes.</span></div><em>−63</em></li>
       <li><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg><div><b>Pay cap</b><span>No poster takes more than 15% of a pot, however big the account.</span></div><em>15%</em></li>
     </ul>
+    <div class="caught">
+      <div class="caught-card" id="botpost"></div>
+      <div class="caught-why"><small>Caught tonight</small><p>Same text as 18 other posts, word for word, from accounts made the same week. Every one of them scores zero.</p><dl><div><dt>Score</dt><dd>0.0</dd></div><div><dt>Pay</dt><dd>$0.00</dd></div></dl></div>
+    </div>
   </div>
   <p class="wrap bots-foot">Accounts removed across all coins in the last epoch (simulated).</p>
 </section>
@@ -184,10 +189,10 @@
 <script src="vendor/lenis.min.js"></script>
 <script src="vendor/SplitText.min.js"></script>
 <script src="vendor/Flip.min.js"></script>
-<script src="js/data.js?v=8"></script>
-<script src="js/ui.js?v=8"></script>
-<script src="js/home.js?v=8"></script>
-<script src="js/payslip.js?v=8"></script>
-<script src="js/wow.js?v=8"></script>
+<script src="js/data.js?v=9"></script>
+<script src="js/ui.js?v=9"></script>
+<script src="js/home.js?v=9"></script>
+<script src="js/payslip.js?v=9"></script>
+<script src="js/wow.js?v=9"></script>
 </body>
 </html>

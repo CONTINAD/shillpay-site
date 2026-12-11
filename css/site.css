@@ -1,5 +1,5 @@
 /* SHILLPAY — payroll for posters. Palette from the subject: time-card yellow, cheque mint, ledger ink, PAID-stamp red. */
-:root {
+:root { --x-def: #cfd9de; --x-def-ink: #8899a6; --x-link: #1d9bf0; --x-ink: #0f1419; --x-line: #e3e7ea; --x-shadow: rgba(16, 27, 59, .12); --x-ink-2: #536471; --x-like: #f91880; --up-ink: #0c7a4b; --up-bg: #d6f2e2; --dn-bg: #f9ddd7; --up: #16a36a; --red-glow: rgba(220, 59, 38, .3); --mono: "Courier New", ui-monospace, monospace; --sans: Archivo, sans-serif;
   --field: #F3D25A;
   --field-hi: #F9E7A2;
   --field-lo: #E7BE38;
@@ -641,3 +641,100 @@ h1, h2, h3 { text-wrap: balance; }
 .board-sec .head > * { min-width: 0; }
 .peek { display: none; }
 .js .peek { display: block; opacity: 0; transform: scale(.85); }
+
+/* v9: real-looking content */
+.av { overflow: hidden; }
+.av img { display: block; }
+.av-def { background: var(--x-def); }
+.av-def svg { width: 62%; height: 62%; fill: var(--x-def-ink); margin-top: 18%; }
+.xp { background: var(--white); color: var(--x-ink); border: 1px solid var(--x-line); border-radius: 16px; padding: 14px 16px 10px; font-size: 15px; line-height: 1.32; text-align: left; box-shadow: 0 18px 40px var(--x-shadow); }
+.xp-h { display: flex; align-items: center; gap: 10px; }
+.xp-h .av { width: 40px; height: 40px; }
+.xp-id { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.xp-id b { font-weight: 750; font-size: 15px; }
+.xp-id span { color: var(--x-ink-2); font-size: 14px; font-weight: 450; }
+.xp-more { margin-left: auto; color: var(--x-ink-2); align-self: flex-start; }
+.xp-more .ico { width: 18px; height: 18px; }
+.xp-tx { margin: 8px 0 0; font-weight: 450; white-space: normal; overflow-wrap: anywhere; }
+.xp-tx .ct { color: var(--x-link); }
+.xp-m { margin: 10px 0 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--x-line); aspect-ratio: 16 / 10; }
+.xp-m img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.xp-st { display: flex; justify-content: space-between; margin-top: 10px; color: var(--x-ink-2); font-size: 13px; font-variant-numeric: tabular-nums; }
+.xp-st span { display: inline-flex; align-items: center; gap: 5px; }
+.xp-st .ico { width: 16px; height: 16px; }
+.xp-st .lv { color: var(--x-like); }
+.xp-st .lv .ico { fill: currentColor; }
+.stubx { width: min(980px, 94vw); }
+.sx-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(18px, 2.4vw, 32px); align-items: start; margin-top: 14px; }
+.sx-k { display: block; font-size: 12px; font-weight: 700; color: var(--ink-3); margin: 0 0 8px; }
+.sx-calc .sx-who { margin-top: 0; }
+@media (max-width: 760px) {
+  .sx-body { grid-template-columns: minmax(0, 1fr); }
+  .xp { font-size: 14px; }
+  .xp-m { aspect-ratio: 16 / 9; }
+}
+.post .tx { font-size: 1.16em; line-height: 1.3; }
+.post .tx b { color: var(--x-link); }
+.post .xp-more { margin-left: auto; align-self: flex-start; color: var(--ink-3); }
+.post .xp-more .ico { width: 1.1em; height: 1.1em; }
+.post .st .lv { color: var(--x-like); }
+/* v9 cheque detail */
+.cheque .cq-r2 { margin-top: .4em; align-items: center; }
+.cq-date { font-size: .8em; font-weight: 750; white-space: nowrap; border-bottom: 1px solid var(--mint-ink); padding: 0 .2em .1em; letter-spacing: .04em; }
+.cq-date span { font-size: .78em; font-weight: 800; color: var(--mint-ink); margin-right: .6em; letter-spacing: .02em; text-transform: uppercase; }
+.cheque .amt span { font-size: .62em; vertical-align: .38em; margin-right: .08em; }
+.cq-wd { margin-top: .55em; display: flex; align-items: baseline; gap: .4em; font-size: .86em; font-weight: 650; font-style: italic; min-width: 0; }
+.cq-wd span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cq-wd i { flex: 1; min-width: 1em; border-bottom: 1.5px dotted var(--mint-ink); transform: translateY(-.2em); }
+.cq-wd b { font-style: normal; font-weight: 800; font-size: .9em; color: var(--mint-ink); }
+.cheque .micr { display: flex; gap: 1.1em; align-items: baseline; letter-spacing: .14em; font-family: var(--mono); font-weight: 700; }
+.cheque .micr em { margin-left: auto; font-style: normal; font-family: inherit; letter-spacing: .02em; font-size: .82em; color: var(--mint-ink); font-family: var(--sans); }
+.cheque .stamp { left: 44%; top: 30%; }
+/* v9 board coin card */
+.ph .grid { grid-template-columns: 1fr minmax(280px, 360px) auto; }
+.ccard { align-self: end; background: var(--paper); border-radius: 18px; padding: 16px 18px 14px; box-shadow: 0 20px 44px var(--shadow-warm); font-size: 14px; }
+.cc-top { display: flex; align-items: baseline; gap: .5em; }
+.cc-top b { font-weight: 800; font-size: 16px; }
+.cc-top span { color: var(--ink-3); font-weight: 650; }
+.cc-top em { margin-left: auto; font-style: normal; font-weight: 800; font-variant-numeric: tabular-nums; padding: .1em .45em; border-radius: 6px; }
+.cc-top .up { color: var(--up-ink); background: var(--up-bg); }
+.cc-top .dn { color: var(--red); background: var(--dn-bg); }
+.cc-mc { margin-top: 6px; display: flex; align-items: baseline; gap: .6em; }
+.cc-mc small { color: var(--ink-3); font-weight: 650; }
+.cc-mc strong { font-weight: 900; font-stretch: 80%; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+.cc-k { display: block; width: 100%; height: 110px; margin: 10px 0 8px; }
+.cc-k line { stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.cc-k .u line { stroke: var(--up); } .cc-k .u rect { fill: var(--up); }
+.cc-k .d line { stroke: var(--red); } .cc-k .d rect { fill: var(--red); }
+.cc-meta { display: flex; justify-content: space-between; gap: .8em; color: var(--ink-3); font-weight: 600; font-size: 13px; border-top: 1px solid var(--rule); padding-top: 9px; }
+.cc-meta b { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; }
+.cc-ca { margin-top: 8px; display: flex; align-items: center; gap: .6em; font-size: 12px; color: var(--ink-3); font-weight: 650; }
+.cc-ca code { font-family: var(--mono); font-weight: 700; color: var(--ink-2); background: var(--mint); padding: .15em .45em; border-radius: 5px; }
+.cc-ca small { margin-left: auto; font-size: 11px; }
+@media (max-width: 1100px) { .ph .grid { grid-template-columns: 1fr auto; } .ccard { grid-column: 1 / -1; max-width: 520px; } }
+@media (max-width: 760px) { .ph .grid { grid-template-columns: 1fr; } .ccard { max-width: none; } }
+.cheque .cq-r2 .lab { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.flipper .cheque .stamp { left: auto; right: 25%; top: 26%; bottom: auto; font-size: 2.2em; }
+/* v9 paid posts + caught bot */
+.paidposts { margin-top: clamp(28px, 4vw, 48px); }
+.pp-k { font-weight: 800; font-size: 15px; margin: 0 0 14px; }
+.pp-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); align-items: start; }
+.pp-i { display: flex; flex-direction: column; gap: 10px; }
+.pp-pay { align-self: flex-start; font-size: 13px; font-weight: 650; color: var(--ink-2); background: var(--paper); padding: 6px 11px; border-radius: 999px; box-shadow: 0 2px 0 var(--rule); }
+.pp-pay b { color: var(--up-ink); font-weight: 900; font-variant-numeric: tabular-nums; }
+.caught { margin-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.caught-card { position: relative; }
+.caught-card .xp { filter: grayscale(.85); opacity: .9; }
+.caught-card .xp-tx { text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+.caught-flag { position: absolute; right: -10px; top: -14px; background: var(--red); color: var(--white); font-weight: 800; font-size: 13px; padding: 7px 12px; border-radius: 8px; transform: rotate(4deg); box-shadow: 0 10px 20px var(--red-glow); }
+.caught-why small { display: block; font-weight: 800; font-size: 14px; color: var(--red); }
+.caught-why p { font-size: clamp(18px, 1.6vw, 24px); font-weight: 650; line-height: 1.3; margin: 8px 0 18px; max-width: 30ch; }
+.caught-why dl { display: flex; gap: 40px; margin: 0; }
+.caught-why dt { font-size: 13px; font-weight: 700; color: var(--ink-3); }
+.caught-why dd { margin: 0; font-weight: 900; font-stretch: 80%; font-size: clamp(36px, 4vw, 56px); line-height: 1; color: var(--red); font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .pp-row { grid-template-columns: minmax(0, 1fr); }
+  .pp-i:nth-child(n+3) { display: none; }
+  .caught { grid-template-columns: minmax(0, 1fr); }
+  .caught-flag { right: 6px; }
+}

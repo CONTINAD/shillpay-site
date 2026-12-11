@@ -18,13 +18,13 @@
   const MOUTH = { x: 0.085, y: 0.36 };
 
   const POSTS = [
-    { h: 'tinyfrogcapital', n: 'tiny frog', coin: 'TOAST', tx: 'went from 40 holders to 6,000 in nine days and the dev still replies to everyone. Watching this one.', v: 48200, rp: 312, lk: 1904, rep: 141, bots: 38, score: 87.4, pay: 48.20, rank: 3, of: 58 },
-    { h: 'quiet_teller', n: 'quiet teller', coin: 'GOOSE', tx: 'is the only coin I know that pays the people who talk about it. Got $31 yesterday for a post like this one.', v: 21900, rp: 120, lk: 860, rep: 77, bots: 12, score: 64.1, pay: 31.06, rank: 7, of: 44 },
-    { h: 'pocketheron', n: 'pocket heron', coin: 'BRICK', tx: 'chart is boring in the best way. 11k holders, all posting. The payroll does the marketing.', v: 90300, rp: 655, lk: 3410, rep: 260, bots: 91, score: 112.9, pay: 126.75, rank: 1, of: 61 },
+    { h: 'tinyfrogcapital', n: 'tiny frog', pfp: 0, coin: 'TOAST', tx: 'went from 40 holders to 6,000 in nine days and the dev still replies to everyone. watching this one closely', v: 48200, rp: 312, lk: 1904, rep: 141, bots: 38, score: 87.4, pay: 48.20, rank: 3, of: 58 },
+    { h: 'quiet_teller', n: 'quiet teller', pfp: 4, coin: 'GOOSE', tx: 'is the only coin I know that pays you to talk about it. got $31.06 yesterday for a post exactly like this one', v: 21900, rp: 120, lk: 860, rep: 77, bots: 12, score: 64.1, pay: 31.06, rank: 7, of: 44 },
+    { h: 'pocketheron', n: 'pocket heron', pfp: 11, coin: 'BRICK', tx: 'chart is boring in the best way. 11k holders and every one of them posts. the payroll is the marketing', v: 90300, rp: 655, lk: 3410, rep: 260, bots: 91, score: 112.9, pay: 126.75, rank: 1, of: 61 },
   ];
 
   function postHTML(p) {
-    return `<div class="who">${av(p.h)}<div><div class="nm">${esc(p.n)}</div><div class="hd">@${esc(p.h)} · 2h</div></div></div>
+    return `<div class="who">${av(p.h, false, p.pfp)}<div><div class="nm">${esc(p.n)}</div><div class="hd">@${esc(p.h)} · 2h</div></div><span class="xp-more">${ic('ellipsis')}</span></div>
       <div class="tx"><b><img src="assets/img/coin-${p.coin.toLowerCase()}.webp" alt="">$${p.coin}</b> ${esc(p.tx)}</div>
       <div class="st"><span>${ic('message-circle')}<i data-k="rep">0</i></span><span>${ic('repeat-2')}<i data-k="rp">0</i></span><span class="lv">${ic('heart')}<i data-k="lk">0</i></span><span>${ic('eye')}<i data-k="v">0</i></span></div>`;
   }
@@ -155,10 +155,18 @@
   function showCoin(t) {
     current = UI.parseCoin(t); const c = SP.coin(current);
     ledger(led, c, { rows: 7, bots: 2 });
+    const pp = document.getElementById('pp');
+    if (pp) {
+      pp.innerHTML = c.rows.slice(0, 3).map((p) => `<div class="pp-i"><span class="pp-pay"><b>+${usd(p.pay, 2)}</b> tonight · rank ${p.rank}</span>${UI.xpost(SP.topPost(c, p))}</div>`).join('');
+      gsap.from(pp.children, { opacity: 0, y: 24, duration: .7, stagger: .08, ease: 'expo.out' });
+    }
     chipsEl.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === c.t));
     gsap.from(led.querySelectorAll('tbody tr'), { opacity: 0, x: -10, duration: .35, stagger: .03, ease: 'power2.out' });
     const pot = led.querySelector('[data-pot]'); count(pot, c.pot, 1.2, (v) => usd(v, 0));
   }
+  // one caught bot post (made up): default avatar, copy-paste text, bought numbers
+  const bp = document.getElementById('botpost');
+  if (bp) bp.innerHTML = UI.xpost({ h: 'gemcall3r48213', name: 'GEM CALLS 💎', age: '41m', bot: true, tx: '🚨 $TOAST 🚨 next 100x gem 🚀🚀 dont miss this one ser 🔥🔥 LFG 💯 #solana #memecoin #100x', views: 31402, likes: 1206, reposts: 388, replies: 3, saves: 0 }) + '<span class="caught-flag">Filtered · copy-paste ×18</span>';
   chipsEl.innerHTML = SP.COINS.map((c) => `<button class="coinbtn" type="button" data-t="${c.t}" aria-pressed="false">${UI.coinMark(c)}$${c.t}</button>`).join('');
   chipsEl.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) showCoin(b.dataset.t); });
   document.querySelector('[data-go="ledger"]').addEventListener('submit', (e) => { e.preventDefault(); showCoin(e.target.querySelector('input').value); });

@@ -63,6 +63,52 @@
     return c;
   }
 
+  // ---- a poster's best post this epoch: CT copy, believable engagement, an attachment when the coin has art ----
+  const LINES = [
+    (c, p) => `ok I get it now. $${c.t} pays you out of creator fees for posting about it. got ${usd(p.pay, 2)} last night for a tweet I wrote in line at the post office`,
+    (c) => `$${c.t} holders are getting paid to post and the chart is starting to act like it knows`,
+    (c, p) => `day ${p.hold} of holding $${c.t}. payroll hit my wallet again. not selling, posting`,
+    (c) => `the $${c.t} dev replied to my reply to his reply. ${c.holders.toLocaleString('en-US')} holders. most online coin alive`,
+    (c) => `everyone in the $${c.t} chat is a marketer now and honestly I can't even be mad`,
+    (c) => `bots got cut from the $${c.t} payroll and suddenly my posts are worth something`,
+    (c) => `$${c.t} at $${short(c.mcap)} with ${short(c.holders)} holders who all post. do the math`,
+    (c) => `not financial advice but $${c.t} literally pays me to say this`,
+    (c) => `if you're not posting about $${c.t} you're leaving money on the table. there is a table. the money is on it`,
+    (c) => `$${c.t} chart looks like stairs. boring. love it`,
+    (c, p) => `rank ${p.rank} on the $${c.t} payroll today. my mom still thinks I work in marketing. I mean`,
+    (c) => `watched $${c.t} go from ${Math.round(c.holders / 140)} holders to ${c.holders.toLocaleString('en-US')} and every one of them posts. this is what a cult with a payroll looks like`,
+  ];
+  const FLAVOR = {
+    TOAST: 'buttered and paid',
+    GOOSE: 'the goose is at his desk. the goose is stamping checks',
+    BRICK: 'brick by brick. literally',
+    MOTH: 'we are all moths and the payroll is the lamp',
+    SARDINE: 'packed in tight and getting paid',
+    CONE: 'cone zone stays open',
+  };
+  // distinct scenes per coin (near-duplicate variants dropped); the coin's own logo is a real-world attachment too
+  const ART = { TOAST: ['toast-1', 'toast-3', 'toast-4'], GOOSE: ['goose-1', 'goose-3'], BRICK: ['brick-1', 'brick-3'], MOTH: ['moth-1', 'moth-3'], SARDINE: ['sardine-1', 'sardine-3'], CONE: ['cone-1', 'cone-3'] };
+  function displayName(h) {
+    const l = h.toLowerCase();
+    for (const a of A) if (l.startsWith(a)) { const rest = l.slice(a.length).replace(/^_+/, ''); for (const b of B) if (rest.startsWith(b)) return a + ' ' + b; }
+    return l.replace(/[_\d]+/g, ' ').trim() || h;
+  }
+  function topPost(c, p) {
+    const r = rng('post:' + c.t + ':' + p.h);
+    const views = Math.floor(p.views * (0.32 + r() * 0.3));
+    const eng = Math.floor(p.eng * (0.3 + r() * 0.3));
+    const likes = Math.floor(eng * (0.68 + r() * 0.08)), reposts = Math.floor(eng * (0.14 + r() * 0.05));
+    const replies = Math.max(1, eng - likes - reposts), saves = Math.floor(likes * (0.04 + r() * 0.05));
+    // neighbouring ranks never share a line or a picture
+    const base = hash('lines:' + c.t);
+    let tx = LINES[(base + p.rank * 5) % LINES.length](c, p);
+    if (FLAVOR[c.t] && (base + p.rank) % 4 === 0) tx += '\n\n' + FLAVOR[c.t];
+    const pics = ART[c.t] ? [...ART[c.t].map((a) => `assets/img/post/${a}.webp`), `assets/img/logo/${c.t.toLowerCase()}.webp`] : [];
+    const slot = (base + p.rank) % (pics.length + 1);
+    const img = pics.length && slot < pics.length ? pics[slot] : null;
+    return { h: p.h, name: displayName(p.h), age: (2 + Math.floor(r() * 19)) + 'h', tx, img, views, likes, reposts, replies, saves, coin: c.t };
+  }
+
   // score = sqrt(real engagements) x log10(real views) x trust x min(1.25, 1 + holdDays/160)
   function score(p) { return Math.sqrt(p.eng) * Math.log10(p.views) * p.trust * Math.min(1.25, 1 + p.hold / 160); }
 
@@ -106,5 +152,5 @@
     return { s, txt: [Math.floor(s / 3600), Math.floor(s % 3600 / 60), s % 60].map((x) => String(x).padStart(2, '0')).join(':') };
   }
 
-  window.SP = { COINS, coin, paycheck, usd, short, amountWords, epochLeft, rng, hash };
+  window.SP = { COINS, coin, paycheck, usd, short, amountWords, epochLeft, rng, hash, topPost, displayName };
 })();

@@ -3,7 +3,7 @@
   if (!window.Flip || !window.UI) return;
   gsap.registerPlugin(Flip);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const { esc, av, ic } = UI; const { usd, short } = SP;
+  const { esc, av, ic, xpost } = UI; const { usd, short } = SP;
   const ROW = '.ledger .tbl tbody tr[data-h]';
   let open = null;
 
@@ -22,6 +22,7 @@
     card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true'); card.setAttribute('aria-label', `Pay stub for @${p.h}`);
     card.innerHTML = `<div class="sx-in">
       <div class="sx-top"><span>SHILLPAY pay stub · $${esc(c.t)} · epoch ${c.epoch}</span><button class="sx-x" type="button" aria-label="Close">${ic('x')}</button></div>
+      <div class="sx-body"><div class="sx-post"><small class="sx-k">Top post this epoch</small>${xpost(SP.topPost(c, p))}</div><div class="sx-calc">
       <div class="sx-who">${av(p.h)}<div><b>@${esc(p.h)}</b><small>Rank ${p.rank} of ${c.rows.length} · held $${esc(c.t)} for ${p.hold} days</small></div></div>
       <table class="sx-t"><tbody>
         <tr><td>Posts this epoch</td><td>${p.posts}</td><td></td></tr>
@@ -32,7 +33,7 @@
         <tr class="sum"><td>Score</td><td colspan="2">${sq.toFixed(1)} × ${lg.toFixed(2)} × ${p.trust.toFixed(2)} × ${hb.toFixed(2)} = <b>${p.score.toFixed(1)}</b></td></tr>
         <tr><td>Share of the pot</td><td colspan="2">${(p.share * 100).toFixed(2)}% of ${usd(c.pot, 0)} <span class="f">(cap 15%)</span></td></tr>
       </tbody></table>
-      <div class="sx-net"><div><small>Net pay tonight</small><strong data-net>$0.00</strong></div><b class="sx-stamp">Paid</b></div>
+      <div class="sx-net"><div><small>Net pay tonight</small><strong data-net>$0.00</strong></div><b class="sx-stamp">Paid</b></div></div></div>
       <p class="sx-note">${ic('info')} Simulated poster and numbers. Payouts aren’t live in the preview.</p>
     </div>`;
     const inner = card.querySelector('.sx-in');

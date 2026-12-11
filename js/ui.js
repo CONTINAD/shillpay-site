@@ -19,7 +19,7 @@
   const SIG = '<svg viewBox="0 0 200 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 30c10-22 18-24 16-8s8 4 14-8 6 18 14 12 10-20 18-14-4 16 6 14 12-10 20-8 6 10 16 6 14-6 22-4 20 2 30 0"/></svg>';
 
   const KNOWN = ['TOAST', 'GOOSE', 'BRICK', 'MOTH', 'SARDINE', 'CONE'];
-  const badges = (coins) => String(coins).split(/\s*\+\s*/).filter((c) => KNOWN.includes(c)).map((c) => `<img class="cb" src="assets/img/coin-${c.toLowerCase()}.webp" alt="">`).join('');
+  const badges = (coins) => String(coins).split(/\s*\+\s*/).filter(Boolean).map((c) => `<img class="cb" src="assets/img/${SP.logo(c)}.webp" alt="">`).join('');
   function cheque(o) {
     // o: {handle, amount, coin, epoch, rank, of, score, no}
     const amt = usd(o.amount, 2).replace('$', '');
@@ -56,7 +56,8 @@
     </article>`;
   }
 
-  const coinMark = (c, cls = 'cm') => c.img ? `<span class="${cls}" style="--tone:${c.tone}">${esc(c.t.slice(0, 2))}<img src="assets/img/${c.img}.webp" alt="" onerror="this.remove()"></span>` : `<span class="${cls}" style="--tone:${c.tone}">${esc(c.t.slice(0, 2))}</span>`;
+  // never a letter in a circle: always the coin's mascot logo
+  const coinMark = (c, cls = 'cm') => `<span class="${cls}" style="--tone:${c.tone}"><img src="assets/img/${c.img || SP.logo(c.t)}.webp" alt=""></span>`;
 
   function ledger(el, c, { rows = 8, bots = 2, me = null, full = false } = {}) {
     const max = c.rows[0].score;

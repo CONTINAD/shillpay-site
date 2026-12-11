@@ -29,11 +29,21 @@
     { k: 'bot', why: 'Default avatar, 3 followers, 1,200 likes from one cluster' },
   ];
 
+  // every coin gets a mascot logo: the six built-ins have their own, any other ticker gets one from the Flow pool
+  const FALLBACK = 20;
+  function logo(t) {
+    t = String(t || '').replace(/^\$/, '').toUpperCase();
+    const base = COINS.find((c) => c.t === t);
+    if (base) return base.img;
+    const KW = [['PICKLE', 0], ['POTATO', 1], ['SPUD', 1], ['CAT', 2], ['DUCK', 3], ['SHROOM', 4], ['HAMSTER', 5], ['PIZZA', 6], ['CACTUS', 7], ['PENGU', 8], ['BURNT', 18], ['HONK', 19], ['PAIN', 18]];
+    const k = KW.find(([w]) => t.includes(w));
+    return 'fallback/f' + (k ? k[1] : hash('logo:' + t) % FALLBACK);
+  }
   function coin(t) {
     t = String(t || 'TOAST').replace(/^\$/, '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10) || 'TOAST';
     const base = COINS.find((c) => c.t === t);
     const r = rng('coin:' + t);
-    const c = base ? { ...base } : { t, name: t.charAt(0) + t.slice(1).toLowerCase(), img: null, tone: 'var(--ink)', mcap: 2e5 + r() * 4e6, vol: 1e5 + r() * 2e6, holders: Math.floor(400 + r() * 9000), split: [50, 60, 65, 70][Math.floor(r() * 4)], age: Math.floor(1 + r() * 30) + ' days', custom: true };
+    const c = base ? { ...base } : { t, name: t.charAt(0) + t.slice(1).toLowerCase(), img: logo(t), tone: 'var(--ink)', mcap: 2e5 + r() * 4e6, vol: 1e5 + r() * 2e6, holders: Math.floor(400 + r() * 9000), split: [50, 60, 65, 70][Math.floor(r() * 4)], age: Math.floor(1 + r() * 30) + ' days', custom: true };
     // creator fee on pump.fun is tiered by market cap; use a flat illustrative 0.30% of volume for the preview
     c.feesToday = c.vol * 0.003;
     c.pot = c.feesToday * c.split / 100;
@@ -152,5 +162,5 @@
     return { s, txt: [Math.floor(s / 3600), Math.floor(s % 3600 / 60), s % 60].map((x) => String(x).padStart(2, '0')).join(':') };
   }
 
-  window.SP = { COINS, coin, paycheck, usd, short, amountWords, epochLeft, rng, hash, topPost, displayName };
+  window.SP = { COINS, coin, paycheck, usd, short, amountWords, epochLeft, rng, hash, topPost, displayName, logo };
 })();

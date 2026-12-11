@@ -30,7 +30,7 @@
     document.title = `$${c.t} payroll · SHILLPAY`;
     document.getElementById('ct').textContent = '$' + c.t;
     const cm = document.getElementById('cm'); cm.style.setProperty('--tone', c.tone);
-    cm.innerHTML = UI.esc(c.t.slice(0, 2)) + (c.img ? `<img src="assets/img/${c.img}.webp" alt="" onerror="this.remove()">` : '');
+    cm.innerHTML = `<img src="assets/img/${c.img || SP.logo(c.t)}.webp" alt="">`;
     document.getElementById('cc').innerHTML = ccard(c);
     document.getElementById('ck').innerHTML = `
       <div class="pot"><small>Pot today</small><strong data-pot>${usd(c.pot, 0)}</strong></div>

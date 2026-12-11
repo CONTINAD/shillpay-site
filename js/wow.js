@@ -202,17 +202,17 @@
       const l1 = lines(c1.querySelector('h2')), l2 = lines(c2.querySelector('h2'));
       // chapter one arrives as the hero scrolls away
       gsap.from(l1, { yPercent: 110, ease: 'none', stagger: .08, scrollTrigger: { trigger: sec, start: 'top 75%', end: 'top 5%', scrub: .6 } });
-      gsap.from(c1.querySelectorAll('small, p'), { opacity: 0, y: 20, ease: 'none', scrollTrigger: { trigger: sec, start: 'top 55%', end: 'top 5%', scrub: .6 } });
+      gsap.from(c1.querySelectorAll('p'), { opacity: 0, y: 20, ease: 'none', scrollTrigger: { trigger: sec, start: 'top 55%', end: 'top 5%', scrub: .6 } });
       let locked = false;
       const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: 1,
         onUpdate: () => { if (st.p > .985 && !locked) { locked = true; SPS.kaching(.55); } if (st.p < .6) locked = false; } } });
       tl.to(l1, { yPercent: -110, stagger: .02, duration: .06 }, .27)
-        .to(c1.querySelectorAll('small, p'), { opacity: 0, duration: .05 }, .27)
+        .to(c1.querySelectorAll('p'), { opacity: 0, duration: .05 }, .27)
         .from(l2, { yPercent: 110, stagger: .02, duration: .06 }, .34)
-        .from(c2.querySelectorAll('small, p'), { opacity: 0, y: 16, duration: .05 }, .36)
+        .from(c2.querySelectorAll('p'), { opacity: 0, y: 16, duration: .05 }, .36)
         .to(st, { b: 1, duration: .22 }, .36)
         .to(l2, { yPercent: -110, stagger: .02, duration: .06 }, .56)
-        .to(c2.querySelectorAll('small, p'), { opacity: 0, duration: .05 }, .56)
+        .to(c2.querySelectorAll('p'), { opacity: 0, duration: .05 }, .56)
         .to(st, { p: 1, duration: .3 }, .56)
         .from(c3.children, { opacity: 0, y: 18, stagger: .03, duration: .06 }, .8)
         .to({}, { duration: .08 }, .92);

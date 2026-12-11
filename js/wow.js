@@ -262,7 +262,30 @@
     const fin = el.textContent, D = '0123456789', o = { p: 0 };
     gsap.to(o, { p: 1, duration: .9, ease: 'expo.out', onUpdate() { const k = Math.floor(o.p * fin.length); el.textContent = [...fin].map((ch, i) => (i < k || !/\d/.test(ch) ? ch : D[(Math.random() * 10) | 0])).join(''); }, onComplete() { el.textContent = fin; } });
   }
-  if (!reduce) ScrollTrigger.batch('.step .val strong:not([data-clock]), .filters em, .splitbar b, .stub strong', { start: 'top 88%', once: true, onEnter: (els) => els.forEach((e, i) => gsap.delayedCall(i * .06, () => scramble(e))) });
+  if (!reduce) ScrollTrigger.batch('.lrow .v strong:not([data-clock]), .deduct em, .splitbar b, .stub strong', { start: 'top 88%', once: true, onEnter: (els) => els.forEach((e, i) => gsap.delayedCall(i * .06, () => scramble(e))) });
+
+  // ---------------- payroll rows: the object peeks out under the cursor, rows slide on hover ----------------
+  const peek = document.querySelector('.run .peek');
+  if (peek && !coarse && !reduce) {
+    const px = gsap.quickTo(peek, 'x', { duration: .55, ease: 'expo.out' }), py = gsap.quickTo(peek, 'y', { duration: .55, ease: 'expo.out' });
+    const pr = gsap.quickTo(peek, 'rotation', { duration: .8, ease: 'expo.out' });
+    let lx = 0;
+    document.querySelectorAll('.lrow').forEach((row) => {
+      const h = row.querySelector('h3');
+      row.addEventListener('pointerenter', () => {
+        peek.src = `assets/img/${row.dataset.img}.webp`;
+        gsap.to(peek, { opacity: 1, scale: 1, duration: .5, ease: 'expo.out', overwrite: 'auto' });
+        gsap.to(h, { x: '1.6vw', duration: .6, ease: 'expo.out', overwrite: true });
+        row.classList.add('on');
+      });
+      row.addEventListener('pointerleave', () => {
+        gsap.to(peek, { opacity: 0, scale: .85, duration: .35, ease: 'power2.in', overwrite: 'auto' });
+        gsap.to(h, { x: 0, duration: .6, ease: 'expo.out', overwrite: true });
+        row.classList.remove('on');
+      });
+    });
+    addEventListener('pointermove', (e) => { px(e.clientX); py(e.clientY); pr(gsap.utils.clamp(-14, 14, (e.clientX - lx) * .6)); lx = e.clientX; });
+  }
 
   if (document.fonts) document.fonts.ready.then(() => ScrollTrigger.refresh());
 })();

@@ -132,7 +132,6 @@
     gsap.set(flip, { opacity: 0 });
     const tl = gsap.timeline({ paused: true });
     tl.from(mega, { x: '30vw', rotation: ROT + 18, duration: 1.3, ease: 'expo.out' }, 0)
-      .from('.rest', { opacity: 0, duration: 1.2 }, .3)
       .to(h1lines, { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: .08 }, .1)
       .from('.hero .sub > *', { y: 24, opacity: 0, duration: .8, ease: 'expo.out', stagger: .06 }, .45)
       .add(() => { play(0); setInterval(ambient, 900); }, 1.0);
@@ -147,7 +146,7 @@
   if (!reduce) document.querySelectorAll('.rest').forEach((r, i) => gsap.to(r, { y: -14 - i * 4, rotation: '+=' + (i % 2 ? 6 : -6), duration: 3 + i, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
 
   // go to the board page from the hero
-  hero.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); location.href = 'board.html?c=' + encodeURIComponent(UI.parseCoin(e.target.c.value)); });
+  const hf = hero.querySelector('form'); if (hf) hf.addEventListener('submit', (e) => { e.preventDefault(); location.href = 'board.html?c=' + encodeURIComponent(UI.parseCoin(e.target.c.value)); });
 
   // ---------------- payroll ledger ----------------
   const led = document.getElementById('ledger');
@@ -184,7 +183,7 @@
 
   // split bar grows in as you scroll to it
   if (!reduce) {
-    gsap.from('.splitbar > div', { flexGrow: 0.001, duration: 1.2, ease: 'power3.out', stagger: .1, scrollTrigger: { trigger: '.splitbar', start: 'top 80%', once: true } });
+    gsap.from('.splitbar > div', { flexGrow: 0.001, duration: 1.3, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '.splitbar', start: 'top 80%', once: true } });
     gsap.from('.cta .stack', { yPercent: 30, rotation: 6, ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top bottom', end: 'bottom bottom', scrub: .6 } });
   }
 })();

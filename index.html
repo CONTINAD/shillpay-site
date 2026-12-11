@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <script>(function(d){d.classList.add("js");try{if(sessionStorage.getItem("spSeen")||matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("no-loader")}catch(e){}})(document.documentElement)</script>
 <link rel="stylesheet" href="vendor/lenis.css">
-<link rel="stylesheet" href="css/site.css?v=7">
+<link rel="stylesheet" href="css/site.css?v=8">
 </head>
 <body>
 <div class="loader" aria-hidden="true">
@@ -41,22 +41,13 @@
   <h1><span class="l">Shill it.</span><span class="l l2">Get <em>paid.</em></span></h1>
   <div class="stage" aria-hidden="true">
     <div class="blob"></div>
-    <img class="rest r1" src="assets/img/slip-2.webp" alt="" style="width:11vw;left:38vw;top:9vh;transform:rotate(-14deg)">
-    <img class="rest r2" src="assets/img/slip-4.webp" alt="" style="width:8vw;left:3vw;top:56vh;transform:rotate(22deg)">
-    <img class="rest r3" src="assets/img/slip-1.webp" alt="" style="width:9vw;left:58vw;top:60vh;transform:rotate(-30deg)">
     <img class="pile" src="assets/img/stack-2.webp" alt="">
     <div class="mega"><img src="assets/img/megaphone.webp" alt="" width="2000" height="1420" fetchpriority="high"><i class="mouth"></i></div>
     <div class="flipper"><div class="meter"></div><div class="in"><div class="face post"></div></div></div>
   </div>
   <div class="sub">
     <p>The coin pays its own marketing team.</p>
-    <form class="paste" data-go="board">
-      <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
-      <label class="sr" for="hc">Coin ticker or pump.fun link</label>
-      <input id="hc" name="c" placeholder="$TOAST or a coin address" autocomplete="off" spellcheck="false">
-      <button class="btn" type="submit" data-magnet=".22">See the payroll</button>
-    </form>
-    <div class="alt">or <a class="link" href="#paycheck">check your paycheck</a></div>
+    <div class="hero-cta"><a class="btn" href="#payroll" data-magnet>See tonight’s payroll</a><a class="link" href="#paycheck">or check your paycheck</a></div>
   </div>
 </section>
 
@@ -73,17 +64,15 @@
 
 <section class="run" id="how">
   <div class="wrap">
-    <div class="head">
-      <h2 class="big">Payroll<br>runs <em>daily.</em></h2>
-      <p class="lede">Hold the coin. Post about it on X. Every 24 hours the creator fees split by who actually moved people.</p>
-    </div>
-    <div class="steps">
-      <div class="step"><div class="n"><b>1</b>Post</div><h3>Post it</h3><p>Hold the coin and post about it on X. Link your handle once.</p><div class="art"><img src="assets/img/megaphone.webp" alt="" loading="lazy" style="width:88%;transform:scaleX(-1) rotate(-8deg)"></div><div class="val"><small>Posts today, $TOAST</small><strong id="sv-posts">1,284</strong></div></div>
-      <div class="step"><div class="n"><b>2</b>Score</div><h3>Get scored</h3><p>Real views and real replies count. Bots and bought reach count for zero.</p><div class="art"><img src="assets/img/ticker.webp" alt="" loading="lazy"></div><div class="val"><small>Top score, $TOAST</small><strong id="sv-top">87.4</strong></div></div>
-      <div class="step"><div class="n"><b>3</b>Epoch</div><h3>Clock out</h3><p>At 00:00 UTC the day’s creator fees close into one pot.</p><div class="art"><img src="assets/img/clock.webp" alt="" loading="lazy"></div><div class="val"><small>Closes in</small><strong data-clock>--:--:--</strong></div></div>
-      <div class="step"><div class="n"><b>4</b>Claim</div><h3>Get paid</h3><p>Your share sits waiting. Connect a wallet and claim it.</p><div class="art"><img src="assets/img/envelope.webp" alt="" loading="lazy"></div><div class="val"><small>Rank 3 paid</small><strong id="sv-r3">$48.20</strong></div></div>
-    </div>
+    <div class="run-top"><h2>Payroll runs daily.</h2><p>Four steps, every 24 hours, closing at 00:00 UTC.</p></div>
+    <ol class="rows">
+      <li class="lrow" data-img="megaphone"><span class="no">01</span><h3>Post it</h3><p>Hold the coin and post about it on X. Link your handle once.</p><div class="v"><strong id="sv-posts">219</strong><small>posts today, $TOAST</small></div></li>
+      <li class="lrow" data-img="ticker"><span class="no">02</span><h3>Get scored</h3><p>Real views and real replies count. Bots and bought reach count for zero.</p><div class="v"><strong id="sv-top">636.8</strong><small>top score, $TOAST</small></div></li>
+      <li class="lrow" data-img="clock"><span class="no">03</span><h3>Clock out</h3><p>At 00:00 UTC the day’s creator fees close into one pot.</p><div class="v"><strong data-clock>--:--:--</strong><small>until the pot closes</small></div></li>
+      <li class="lrow" data-img="envelope"><span class="no">04</span><h3>Get <em>paid</em></h3><p>Your share sits waiting. Connect a wallet and claim it.</p><div class="v"><strong id="sv-r3">$142.85</strong><small>rank 3 tonight</small></div></li>
+    </ol>
   </div>
+  <img class="peek" alt="" aria-hidden="true">
 </section>
 
 <section class="board-sec" id="payroll">
@@ -128,13 +117,13 @@
 </section>
 
 <section class="bots" id="bots">
-  <div class="wrap bots-grid">
-    <div>
+  <div class="wrap bots-wrap">
+    <div class="bots-head">
       <h2 class="big">Bots don’t<br>get <em>paid.</em></h2>
-      <p class="lede" style="margin-top:24px">Paying for posts only works if fake posts earn nothing. Every account and every like gets checked before the pot splits.</p>
+      <p class="lede" style="margin-top:24px">Paying for posts only works if fake posts earn nothing. Everything gets checked before the pot splits.</p>
       <img class="sieve" src="assets/img/sieve.webp" alt="" loading="lazy">
     </div>
-    <ul class="filters">
+    <ul class="filters deduct">
       <li><svg class="ico" aria-hidden="true"><use href="#i-user-round"/></svg><div><b>Account history</b><span>New, empty or default accounts score zero.</span></div><em>−212</em></li>
       <li><svg class="ico" aria-hidden="true"><use href="#i-repeat-2"/></svg><div><b>Engagement rings</b><span>Groups that like each other on a timer get cut together.</span></div><em>−97</em></li>
       <li><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><div><b>Bought views</b><span>Reach that jumps with no new followers or replies is ignored.</span></div><em>−41</em></li>
@@ -143,19 +132,17 @@
       <li><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg><div><b>Pay cap</b><span>No poster takes more than 15% of a pot, however big the account.</span></div><em>15%</em></li>
     </ul>
   </div>
-  <p class="wrap" style="margin-top:22px;font-weight:650;color:var(--ink-2)">Removed across all coins in the last epoch (simulated).</p>
+  <p class="wrap bots-foot">Accounts removed across all coins in the last epoch (simulated).</p>
 </section>
 
 <section class="split" id="fees">
-  <div class="wrap">
-    <div class="fees-head"><h2 class="big">Where the<br><em>fees</em> go.</h2><img class="spcoin" src="assets/img/coin.webp" alt="" loading="lazy"></div>
-    <div class="splitbar">
-      <div class="s1"><b>60%</b><span>Posters’ pot, split by score</span></div>
-      <div class="s2"><b>30%</b><span>Coin creator</span></div>
-      <div class="s3"><b>10%</b><span>Buys back $SHILLPAY</span></div>
-    </div>
-    <p class="splitnote">pump.fun lets a coin send its creator fees to up to 10 wallets. A SHILLPAY coin points one of them at its payroll pot. The creator picks the split at launch; 60/30/10 is the default.</p>
+  <div class="wrap"><div class="run-top"><h2>Where the fees go.</h2><p>pump.fun sends a coin’s creator fees to up to 10 wallets. One of them is the payroll pot.</p></div></div>
+  <div class="splitbar">
+    <div class="s1"><b>60%</b><span>Posters’ pot, split by score</span></div>
+    <div class="s2"><b>30%</b><span>Coin creator</span></div>
+    <div class="s3"><b>10%</b><span>Buys back $SHILLPAY</span></div>
   </div>
+  <p class="wrap splitnote">The creator picks the split at launch. 60/30/10 is the default.</p>
 </section>
 
 <section class="cta">
@@ -197,10 +184,10 @@
 <script src="vendor/lenis.min.js"></script>
 <script src="vendor/SplitText.min.js"></script>
 <script src="vendor/Flip.min.js"></script>
-<script src="js/data.js?v=7"></script>
-<script src="js/ui.js?v=7"></script>
-<script src="js/home.js?v=7"></script>
-<script src="js/payslip.js?v=7"></script>
-<script src="js/wow.js?v=7"></script>
+<script src="js/data.js?v=8"></script>
+<script src="js/ui.js?v=8"></script>
+<script src="js/home.js?v=8"></script>
+<script src="js/payslip.js?v=8"></script>
+<script src="js/wow.js?v=8"></script>
 </body>
 </html>

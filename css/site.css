@@ -639,3 +639,5 @@ h1, h2, h3 { text-wrap: balance; }
   .coins .coinbtn { flex: none; }
 }
 .board-sec .head > * { min-width: 0; }
+.peek { display: none; }
+.js .peek { display: block; }

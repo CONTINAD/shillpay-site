@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHILLPAY · the coin pays its own marketing team</title>
+<meta name="description" content="A pump.fun launchpad where a coin's creator fees pay the holders who post about it on X, scored by real engagement. Bots get filtered. Payroll runs daily.">
+<meta property="og:title" content="SHILLPAY · the coin pays its own marketing team">
+<meta property="og:description" content="Creator fees pay the holders who post. Scored by real engagement. Paid daily.">
+<meta property="og:image" content="https://continad.github.io/shillpay-site/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3D25A">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/lenis.css">
+<link rel="stylesheet" href="css/site.css?v=6">
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="./">SHILL<i>PAY</i></a>
+  <nav class="nav"><a href="#how">How it works</a><a href="#payroll">Payroll</a><a href="#paycheck">My paycheck</a><a href="#faq">FAQ</a></nav>
+  <span class="sp"></span>
+  <span class="pill" title="Everything on this site is simulated. No payouts, no real accounts."><span class="dot"></span>Preview</span>
+  <a class="btn sm" href="launch.html">Launch a coin</a>
+</header>
+
+<main>
+<section class="hero" aria-label="SHILLPAY">
+  <h1><span class="l">Shill it.</span><span class="l l2">Get <em>paid.</em></span></h1>
+  <div class="stage" aria-hidden="true">
+    <div class="blob"></div>
+    <img class="rest r1" src="assets/img/slip-2.webp" alt="" style="width:11vw;left:38vw;top:9vh;transform:rotate(-14deg)">
+    <img class="rest r2" src="assets/img/slip-4.webp" alt="" style="width:8vw;left:3vw;top:56vh;transform:rotate(22deg)">
+    <img class="rest r3" src="assets/img/slip-1.webp" alt="" style="width:9vw;left:58vw;top:60vh;transform:rotate(-30deg)">
+    <img class="pile" src="assets/img/stack-2.webp" alt="">
+    <div class="mega"><img src="assets/img/megaphone.webp" alt="" width="2000" height="1420" fetchpriority="high"><i class="mouth"></i></div>
+    <div class="flipper"><div class="meter"></div><div class="in"><div class="face post"></div></div></div>
+  </div>
+  <div class="sub">
+    <p>The coin pays its own marketing team.</p>
+    <form class="paste" data-go="board">
+      <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+      <label class="sr" for="hc">Coin ticker or pump.fun link</label>
+      <input id="hc" name="c" placeholder="$TOAST or a coin address" autocomplete="off" spellcheck="false">
+      <button class="btn" type="submit">See the payroll</button>
+    </form>
+    <div class="alt">or <a class="link" href="#paycheck">check your paycheck</a></div>
+  </div>
+</section>
+
+<section class="run" id="how">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="big">Payroll<br>runs <em>daily.</em></h2>
+      <p class="lede">Hold the coin. Post about it on X. Every 24 hours the creator fees split by who actually moved people.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n"><b>1</b>Post</div><h3>Post it</h3><p>Hold the coin and post about it on X. Link your handle once.</p><div class="art"><img src="assets/img/megaphone.webp" alt="" loading="lazy" style="width:88%;transform:scaleX(-1) rotate(-8deg)"></div><div class="val"><small>Posts today, $TOAST</small><strong id="sv-posts">1,284</strong></div></div>
+      <div class="step"><div class="n"><b>2</b>Score</div><h3>Get scored</h3><p>Real views and real replies count. Bots and bought reach count for zero.</p><div class="art"><img src="assets/img/ticker.webp" alt="" loading="lazy"></div><div class="val"><small>Top score, $TOAST</small><strong id="sv-top">87.4</strong></div></div>
+      <div class="step"><div class="n"><b>3</b>Epoch</div><h3>Clock out</h3><p>At 00:00 UTC the day’s creator fees close into one pot.</p><div class="art"><img src="assets/img/clock.webp" alt="" loading="lazy"></div><div class="val"><small>Closes in</small><strong data-clock>--:--:--</strong></div></div>
+      <div class="step"><div class="n"><b>4</b>Claim</div><h3>Get paid</h3><p>Your share sits waiting. Connect a wallet and claim it.</p><div class="art"><img src="assets/img/envelope.webp" alt="" loading="lazy"></div><div class="val"><small>Rank 3 paid</small><strong id="sv-r3">$48.20</strong></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="board-sec" id="payroll">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 class="big">Today’s<br><em>payroll.</em></h2>
+        <div class="coins" role="group" aria-label="Example coins"></div>
+      </div>
+      <div>
+        <p class="lede" style="margin-bottom:22px">Paste any coin. See who’s getting paid to post about it, and what’s in the pot.</p>
+        <form class="paste" data-go="ledger">
+          <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+          <label class="sr" for="bc">Coin ticker or pump.fun link</label>
+          <input id="bc" placeholder="$TICKER or pump.fun link" autocomplete="off" spellcheck="false">
+          <button class="btn" type="submit">Show</button>
+        </form>
+      </div>
+    </div>
+    <div class="ledger" id="ledger"></div>
+  </div>
+</section>
+
+<section class="me-sec" id="paycheck">
+  <div class="wrap me-grid">
+    <div>
+      <h2 class="big" style="color:var(--paper)">Your<br><em style="color:var(--field)">paycheck.</em></h2>
+      <p class="lede" style="margin-top:24px">Paste your X handle. See your score, your rank and what you’ve earned today.</p>
+      <form class="paste" data-go="me">
+        <svg class="ico" aria-hidden="true"><use href="#i-at-sign"/></svg>
+        <label class="sr" for="mh">Your X handle</label>
+        <input id="mh" placeholder="your handle" autocomplete="off" spellcheck="false" value="">
+        <button class="btn" type="submit">Show my pay</button>
+      </form>
+      <div class="stub" id="stub"></div>
+    </div>
+    <div>
+      <div class="big-cheque" id="bigcheque"></div>
+      <p style="margin-top:34px;color:var(--paper-2);font-weight:600;display:flex;gap:10px;align-items:center"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>Made-up numbers. We never look up real accounts in the preview.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bots" id="bots">
+  <div class="wrap bots-grid">
+    <div>
+      <h2 class="big">Bots don’t<br>get <em>paid.</em></h2>
+      <p class="lede" style="margin-top:24px">Paying for posts only works if fake posts earn nothing. Every account and every like gets checked before the pot splits.</p>
+      <img class="sieve" src="assets/img/sieve.webp" alt="" loading="lazy">
+    </div>
+    <ul class="filters">
+      <li><svg class="ico" aria-hidden="true"><use href="#i-user-round"/></svg><div><b>Account history</b><span>New, empty or default accounts score zero.</span></div><em>−212</em></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-repeat-2"/></svg><div><b>Engagement rings</b><span>Groups that like each other on a timer get cut together.</span></div><em>−97</em></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><div><b>Bought views</b><span>Reach that jumps with no new followers or replies is ignored.</span></div><em>−41</em></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><div><b>Copy-paste posts</b><span>The same text posted twice counts once. The copies count zero.</span></div><em>−388</em></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg><div><b>Must hold</b><span>Your linked wallet must hold the coin when the epoch closes.</span></div><em>−63</em></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg><div><b>Pay cap</b><span>No poster takes more than 15% of a pot, however big the account.</span></div><em>15%</em></li>
+    </ul>
+  </div>
+  <p class="wrap" style="margin-top:22px;font-weight:650;color:var(--ink-2)">Removed across all coins in the last epoch (simulated).</p>
+</section>
+
+<section class="split" id="fees">
+  <div class="wrap">
+    <div class="fees-head"><h2 class="big">Where the<br><em>fees</em> go.</h2><img class="spcoin" src="assets/img/coin.webp" alt="" loading="lazy"></div>
+    <div class="splitbar">
+      <div class="s1"><b>60%</b><span>Posters’ pot, split by score</span></div>
+      <div class="s2"><b>30%</b><span>Coin creator</span></div>
+      <div class="s3"><b>10%</b><span>Buys back $SHILLPAY</span></div>
+    </div>
+    <p class="splitnote">pump.fun lets a coin send its creator fees to up to 10 wallets. A SHILLPAY coin points one of them at its payroll pot. The creator picks the split at launch; 60/30/10 is the default.</p>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2 class="big">Hire the<br>whole <em>timeline.</em></h2>
+    <p class="lede" style="margin-top:24px">Launch a coin on pump.fun with a payroll built in. Your holders become your marketing team on day one.</p>
+    <div class="row"><a class="btn" href="launch.html"><svg class="ico" aria-hidden="true"><use href="#i-rocket"/></svg>Launch a coin</a><a class="btn ghost" href="#faq">Read the FAQ</a></div>
+  </div>
+  <img class="stack" src="assets/img/stack-1.webp" alt="" loading="lazy">
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap faq-grid">
+    <h2 class="big">Straight<br><em>answers.</em></h2>
+    <div class="qa">
+      <details open><summary>Is this live? Can I get paid today?<svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div class="a"><p>No. This is a preview. Every coin, poster and dollar on this site is made up. No payouts are live, nothing has launched, and we don’t read real X accounts yet.</p></div></details>
+      <details><summary>How do you stop bots from draining the pot?<svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div class="a"><p>Only engagement from accounts with real history counts. We look for rings that like each other on a timer, views that jump with no new followers, and copy-pasted posts. Flagged accounts earn $0 and are shown on the board with the reason.</p><p>No filter is perfect. The pay cap (15% per poster) and the holder check limit what one bad actor can take.</p></div></details>
+      <details><summary>How is my score worked out?<svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div class="a"><p>Score = √(real engagements) × log(real views) × trust × hold bonus. Real means from accounts that pass the filters. Trust drops for new or spammy accounts. Holding the coin longer adds up to 25%.</p><p>Your share of the pot is your score divided by everyone’s.</p></div></details>
+      <details><summary>Do I have to hold the coin?<svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div class="a"><p>Yes. You link a wallet to your X handle once, and that wallet must hold the coin when the epoch closes. No holding, no paycheck.</p></div></details>
+      <details><summary>Who holds the money before it’s claimed?<svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div class="a"><p>In the plan: an on-chain vault program that only pays out against a signed epoch result, with the payout root published so anyone can check it. Until that’s built and audited, nothing launches.</p></div></details>
+      <details><summary>Isn’t this just paid shilling?<svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div class="a"><p>It’s paid promotion, and we’ll say so. Posts that earn must carry a disclosure tag, and the board is public, so anyone can see who got paid for what.</p></div></details>
+      <details><summary>What does $SHILLPAY do?<svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div class="a"><p>10% of the fees from every coin’s payroll buys $SHILLPAY on the open market. That’s it. No promises about price.</p></div></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols"><div><a href="#how">How it works</a><a href="board.html">Payroll board</a><a href="paycheck.html">My paycheck</a><a href="launch.html">Launch</a></div><div>Preview · simulated data</div></div>
+    <div class="wm">SHILL<i>PAY</i></div>
+    <p class="fine">SHILLPAY is a preview. Coins, posters, handles and amounts shown are made up. Nothing here is financial advice or an offer. Paid posts must be disclosed as paid.</p>
+  </div>
+</footer>
+
+<script src="js/icons.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/data.js?v=6"></script>
+<script src="js/ui.js?v=6"></script>
+<script src="js/home.js?v=6"></script>
+</body>
+</html>

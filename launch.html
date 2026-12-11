@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch a coin with a payroll · SHILLPAY</title>
+<meta name="description" content="Launch a pump.fun coin whose creator fees pay the holders who post. Preview: launching is stubbed.">
+<meta property="og:title" content="Launch a coin with a payroll · SHILLPAY">
+<meta property="og:image" content="https://continad.github.io/shillpay-site/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3D25A">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=6">
+</head>
+<body class="inner">
+<header class="top">
+  <a class="mark" href="./">SHILL<i>PAY</i></a>
+  <nav class="nav"><a href="./#how">How it works</a><a href="board.html" data-nav="board">Payroll</a><a href="paycheck.html" data-nav="paycheck">My paycheck</a><a href="./#faq">FAQ</a></nav>
+  <span class="sp"></span>
+  <span class="pill" title="Everything on this site is simulated. No payouts, no real accounts."><span class="dot"></span>Preview</span>
+  <a class="btn sm" href="launch.html">Launch a coin</a>
+</header>
+<main>
+
+<section><div class="wrap lf-grid">
+  <div>
+    <div class="crumbs"><a class="link" href="./">SHILLPAY</a> / Launch</div>
+    <h1 class="big" style="margin-bottom:28px">Launch with<br>a <em>payroll.</em></h1>
+    <form class="form" id="lf">
+      <fieldset><legend><b>1</b>The coin</legend>
+        <div class="field"><label for="ln">Name</label><input type="text" id="ln" value="Pickle Desk" maxlength="32"></div>
+        <div class="field"><label for="lt">Ticker</label><input type="text" id="lt" value="PICKLE" maxlength="10"><span class="hint">Launches on pump.fun. Image and socials come next.</span></div>
+      </fieldset>
+      <fieldset><legend><b>2</b>The payroll</legend>
+        <div class="field"><label for="ls">Creator fees to posters</label><div class="range"><input type="range" id="ls" min="30" max="80" step="5" value="60"><output id="lso">60%</output></div><span class="hint">You keep the rest, minus 10% that buys back $SHILLPAY.</span></div>
+        <div class="field"><label for="la">Minimum X account age</label><select id="la"><option>30 days</option><option selected>90 days</option><option>180 days</option></select></div>
+        <div class="field"><label for="lc">Pay cap per poster</label><select id="lc"><option>10% of the pot</option><option selected>15% of the pot</option><option>25% of the pot</option></select></div>
+        <div class="field"><label for="le">Payroll runs</label><select id="le"><option selected>Daily, 00:00 UTC</option><option>Every 12 hours</option><option>Weekly</option></select></div>
+      </fieldset>
+      <button class="btn" type="button" id="lgo" style="width:100%"><svg class="ico" aria-hidden="true"><use href="#i-rocket"/></svg>Launch on pump.fun</button>
+      <p class="note" id="lmsg" style="margin-top:14px" hidden><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>Launching isn’t live in the preview. Nothing was created and no wallet was asked to sign.</p>
+    </form>
+  </div>
+  <div class="preview-col">
+    <p class="note" style="margin-bottom:18px"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg>A poster’s first paycheck from your coin</p>
+    <div class="big-cheque" id="lpc"></div>
+    <div class="minisplit" id="lms"></div>
+  </div>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols"><div><a href="./#how">How it works</a><a href="board.html">Payroll board</a><a href="paycheck.html">My paycheck</a><a href="launch.html">Launch</a></div><div>Preview · simulated data</div></div>
+    <div class="wm">SHILL<i>PAY</i></div>
+    <p class="fine">SHILLPAY is a preview. Coins, posters, handles and amounts shown are made up. Nothing here is financial advice or an offer. Paid posts must be disclosed as paid.</p>
+  </div>
+</footer>
+<script src="js/icons.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="js/data.js?v=6"></script>
+<script src="js/ui.js?v=6"></script>
+<script src="js/page-launch.js?v=6"></script>
+</body>
+</html>

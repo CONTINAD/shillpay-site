@@ -71,14 +71,14 @@
     gsap.set(im, { x: mouth.x - w / 2, y: mouth.y - w * .28, scale: .18, rotation: -20 + Math.random() * 40, opacity: 0 });
     const tl = gsap.timeline();
     tl.to(im, { opacity: 1, duration: .15 }, 0)
-      .to(im, { x: tx, duration: 2.6 * power + Math.random(), ease: 'power2.out' }, 0)
-      .to(im, { y: ty, duration: 2.6 * power + Math.random(), ease: 'power1.out' }, 0)
+      .to(im, { x: tx, duration: 2.6 * power + Math.random(), ease: 'expo.out' }, 0)
+      .to(im, { y: ty, duration: 2.6 * power + Math.random(), ease: 'power2.out' }, 0)
       .to(im, { scale: s1, rotation: '+=' + (-160 + Math.random() * 320), duration: 2.8, ease: 'power2.out' }, 0)
       .to(im, { opacity: 0, duration: .6 }, 2.2 * power);
     return tl;
   }
 
-  function kick() { gsap.fromTo(mega, { x: 0, rotation: ROT }, { x: 16, rotation: ROT + 2, duration: .09, yoyo: true, repeat: 1, ease: 'power1.inOut' }); }
+  function kick() { gsap.fromTo(mega, { x: 0, rotation: ROT }, { x: 16, rotation: ROT + 2, duration: .09, yoyo: true, repeat: 1, ease: 'power2.inOut' }); }
 
   function count(el, to, dur, fmt) { const o = { v: 0 }; return gsap.to(o, { v: to, duration: dur, ease: 'power2.out', onUpdate: () => { el.textContent = fmt(o.v); } }); }
 
@@ -109,6 +109,7 @@
       .to(flip, { rotation: 2, scale: 1.04, duration: 1.0, ease: 'power3.inOut' }, 3.6)
       .to(chips, { opacity: 0, y: -10, duration: .3, stagger: .05 }, 3.6)
       .to(stamp, { opacity: .92, scale: 1, duration: .22, ease: 'power4.in' }, 4.75)
+      .add(() => { if (window.SPS && scrollY < innerHeight * .6) SPS.kaching(.45); }, 4.95)
       .to(flip, { y: 6, duration: .07, yoyo: true, repeat: 1 }, 4.97)
       .add(() => { fire(.8); fire(.9); }, 4.95)
       .to(flip, { x: () => L.pileAt ? L.pileAt.x + L.pw / 2 - L.card.x : -L.W * .5, y: () => L.pileAt ? L.pileAt.y + L.ph * .3 - L.card.y : -L.H * .7, rotation: () => L.pileAt ? -8 : -24, scale: () => L.pileAt ? L.pw / flip.offsetWidth * .8 : .5, duration: .75, ease: 'power3.in' }, 7.1)
@@ -127,14 +128,16 @@
     inner.innerHTML = `<div class="face post">${postHTML(p)}</div>` + cheque({ handle: p.h, amount: p.pay, coin: p.coin, epoch: 214, rank: p.rank, of: p.of, score: p.score });
     gsap.set(inner, { rotationY: 180 }); gsap.set(inner.querySelector('.stamp'), { opacity: .92 });
   } else {
-    gsap.set(h1lines, { yPercent: 105 }); hero.querySelectorAll('h1 .l').forEach((l) => { l.style.overflow = 'hidden'; l.style.paddingBottom = '.04em'; });
+    gsap.set(h1lines, { yPercent: 110 }); hero.querySelectorAll('h1 .l').forEach((l) => { l.style.overflow = 'hidden'; l.style.paddingBottom = '.04em'; });
     gsap.set(flip, { opacity: 0 });
-    const tl = gsap.timeline({ delay: .15 });
-    tl.from(mega, { x: '30vw', rotation: ROT + 18, duration: 1.2, ease: 'power4.out' }, 0)
+    const tl = gsap.timeline({ paused: true });
+    tl.from(mega, { x: '30vw', rotation: ROT + 18, duration: 1.3, ease: 'expo.out' }, 0)
       .from('.rest', { opacity: 0, duration: 1.2 }, .3)
-      .to(h1lines, { yPercent: 0, duration: 1.05, ease: 'power4.out', stagger: .1 }, .1)
-      .from('.hero .sub > *', { y: 24, opacity: 0, duration: .7, ease: 'power3.out', stagger: .07 }, .5)
+      .to(h1lines, { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: .08 }, .1)
+      .from('.hero .sub > *', { y: 24, opacity: 0, duration: .8, ease: 'expo.out', stagger: .06 }, .45)
       .add(() => { play(0); setInterval(ambient, 900); }, 1.0);
+    // wait for the payroll preloader (wow.js) to lift
+    if (window.__spReady) tl.play(); else addEventListener('sp:ready', () => tl.play(), { once: true });
     // parallax out of the hero
     gsap.to(mega, { yPercent: 12, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: .5 } });
     gsap.to('.hero h1', { yPercent: -18, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: .5 } });
@@ -172,7 +175,7 @@
     stub.insertAdjacentHTML('afterend', '');
     const st = big.querySelector('.stamp');
     gsap.fromTo(big.firstElementChild, { rotation: -6, y: 30, opacity: 0 }, { rotation: 0, y: 0, opacity: 1, duration: .6, ease: 'back.out(1.4)' });
-    gsap.fromTo(st, { scale: 2.4, opacity: 0 }, { scale: 1, opacity: .92, duration: .22, ease: 'power4.in', delay: .55 });
+    gsap.fromTo(st, { scale: 2.4, opacity: 0 }, { scale: 1, opacity: .92, duration: .22, ease: 'power4.in', delay: .55, onComplete: () => { if (window.SPS) SPS.kaching(.6); } });
     const more = document.getElementById('mylink'); if (more) more.href = 'paycheck.html?h=' + encodeURIComponent(me.handle);
   }
   stub.insertAdjacentHTML('afterend', `<p style="margin-top:22px"><a class="link" id="mylink" href="paycheck.html">Full pay stub and history ${ic('arrow-right')}</a></p>`);

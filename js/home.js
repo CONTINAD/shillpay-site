@@ -15,6 +15,7 @@
   const inner = flip.querySelector('.in');
   const meter = flip.querySelector('.meter');
   const stage = hero.querySelector('.stage');
+  const pstack = hero.querySelector('.pstack');
   const MOUTH = { x: 0.085, y: 0.36 };
 
   const POSTS = [
@@ -46,16 +47,23 @@
     } else {
       const pad = parseFloat(getComputedStyle(hero.querySelector('h1')).left) || 64;
       x = Math.max(l1.right - hr.left + W * .03, h1.right - hr.left - fw * .45); x = Math.min(x, W - pad - fw);
-      y = Math.max(96, l1.top - hr.top);
+      y = Math.max(150, l1.top - hr.top + 40);
       // pile sits on the floor between the paste box and the megaphone
       const pw = pile.offsetWidth; pileAt = { x: Math.max(sub.right - hr.left + 24, W * .42 - pw / 2), y: H - pile.offsetHeight - H * .05 };
       gsap.set(pile, { x: pileAt.x, y: pileAt.y, opacity: 1 });
     }
     if (!pileAt) gsap.set(pile, { opacity: 0 });
     flip.style.left = x + 'px'; flip.style.top = y + 'px';
+    if (pstack) { pstack.style.left = x + 'px'; pstack.style.top = y + 'px'; }
     return { mouth, card: { x: x + fw / 2, y: y + fh / 2 }, W, H, pileAt, pw: pile.offsetWidth, ph: pile.offsetHeight };
   }
-  let L = layout();
+  // the posts already out sit stacked under the live one, numbers filled in
+  function fillStack() {
+    if (!pstack) return;
+    const done = (p) => postHTML(p).replace(/<i data-k="(\w+)">0<\/i>/g, (m, k) => `<i>${short(p[k])}</i>`);
+    const [b2, b1] = pstack.children; b1.innerHTML = done(POSTS[1]); b2.innerHTML = done(POSTS[2]);
+  }
+  let L = layout(); fillStack();
   addEventListener('resize', () => { L = layout(); });
 
   // a slip of paper fires out of the bell
